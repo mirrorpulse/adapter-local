@@ -1,0 +1,7 @@
+{
+  "local.title": "本地文件夹",
+  "local.description": "同步这台电脑上文件夹中的文件。",
+  "local.setup": "来源文件夹",
+  "local.instructions": "请输入要用 MirrorPulse 同步的文件夹完整路径。",
+  "local.folder": "文件夹路径"
+}
