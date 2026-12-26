@@ -1,0 +1,7 @@
+{
+  "local.title": "Carpeta local",
+  "local.description": "Sincroniza archivos de una carpeta de este equipo.",
+  "local.setup": "Carpeta de origen",
+  "local.instructions": "Introduce la ruta completa de la carpeta que quieres sincronizar con MirrorPulse.",
+  "local.folder": "Ruta de la carpeta"
+}

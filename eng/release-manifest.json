@@ -33,12 +33,37 @@
     "rangeRead": true
   },
   "locales": [
-    "en-US"
+    "en-US",
+    "zh-CN",
+    "ar-SA",
+    "fr-FR",
+    "ru-RU",
+    "es-ES"
   ],
   "localeMetadata": {
     "en-US": {
       "displayName": "Local",
       "resourcePath": "locales/en-US.json"
+    },
+    "zh-CN": {
+      "displayName": "本地文件夹",
+      "resourcePath": "locales/zh-CN.json"
+    },
+    "ar-SA": {
+      "displayName": "مجلد محلي",
+      "resourcePath": "locales/ar-SA.json"
+    },
+    "fr-FR": {
+      "displayName": "Dossier local",
+      "resourcePath": "locales/fr-FR.json"
+    },
+    "ru-RU": {
+      "displayName": "Локальная папка",
+      "resourcePath": "locales/ru-RU.json"
+    },
+    "es-ES": {
+      "displayName": "Carpeta local",
+      "resourcePath": "locales/es-ES.json"
     }
   },
   "minimumMirrorPulseVersion": "1.0.0",

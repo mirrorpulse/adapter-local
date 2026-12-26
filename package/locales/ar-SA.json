@@ -1,0 +1,7 @@
+{
+  "local.title": "مجلد محلي",
+  "local.description": "زامن الملفات من مجلد على هذا الكمبيوتر.",
+  "local.setup": "مجلد المصدر",
+  "local.instructions": "أدخل المسار الكامل للمجلد الذي تريد مزامنته مع MirrorPulse.",
+  "local.folder": "مسار المجلد"
+}

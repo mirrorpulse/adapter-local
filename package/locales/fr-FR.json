@@ -1,0 +1,7 @@
+{
+  "local.title": "Dossier local",
+  "local.description": "Synchronisez les fichiers d’un dossier de ce PC.",
+  "local.setup": "Dossier source",
+  "local.instructions": "Saisissez le chemin complet du dossier à synchroniser avec MirrorPulse.",
+  "local.folder": "Chemin du dossier"
+}
