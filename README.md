@@ -33,7 +33,7 @@ never replace existing destinations. The Worker does not recursively delete
 unaccepted children. A Host may grant a private persistent state directory
 separate from the source and transfer cache.
 
-The [original directory admission work](docs/original-directory-effects.md)
+The [atomic directory removal guide](docs/original-directory-effects.md)
 binds a complete set of original Delete operations to a native transaction and
 a durable receipt when the Host selects the atomic directory capabilities.
 It requires a same-volume NTFS source and state grant with available original
@@ -94,7 +94,7 @@ Native contracts: [CreateFile](https://learn.microsoft.com/en-us/windows/win32/a
 and [handle-based mutation](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-setfileinformationbyhandle).
 
 Run `pwsh ./eng/verify.ps1` for locked restore, Release build, formatting, and
-all 12 real Worker process tests against disposable source directories. Source
+the full Worker and recovery suite against disposable source directories. Source
 and pull request CI run this profile natively on x64 and ARM64, then verify the
 signed self-contained payload; each job archives its test and runtime evidence.
 The Worker references the fixed published SDK package rather than a source copy.
@@ -103,7 +103,7 @@ unchanged.
 
 `eng/verify-release.ps1` builds one self-contained x64/ARM64 package, checks the
 included runtime and notices, signs it with an ephemeral test key, then runs the
-native signed Worker against all 12 Local conformance cases. Its environment has
+native signed Worker against the Local conformance suite. Its environment has
 no `dotnet` on `PATH`, an unavailable `DOTNET_ROOT`, and a checked `coreclr.dll`
 module path inside the extracted package. This proves private runtime use without
 altering the machine's installed runtimes. Test signing does not establish the
@@ -145,7 +145,3 @@ Run `pwsh ./eng/verify.ps1` and `pwsh ./eng/verify-release.ps1` for source and
 signed payload checks. Existing v1 releases remain unchanged; release evidence
 records the selected version, source SHA, payload hash, native runtime and trust
 mode so a tested preview cannot be confused with an older stable package.
-
-The [original-directory boundary review](docs/original-directory-effects.md)
-records the isolated native qualification that preceded the negotiated atomic
-deletion path.
