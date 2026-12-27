@@ -1,10 +1,26 @@
 # MirrorPulse Local Directory Adapter
 
+Included with MirrorPulse. Supports [MirrorPulse](https://github.com/mirrorpulse/MirrorPulse/blob/develop/README.md) on supported Windows 11 releases from 24H2, x64 and ARM64. Keep the source outside the sync root. Test with disposable NTFS folders.
+
+## Contribute a change
+
+Use PowerShell 7, Git and the exact .NET SDK in `global.json`. Allow network access for the pinned SDK and dependencies. Open pull requests against `develop` with test results and synthetic reproduction steps.
+
+```powershell
+git clone -b develop https://github.com/mirrorpulse/adapter-local.git C:\local
+Set-Location C:\local
+pwsh ./eng/verify.ps1
+```
+
+[Release policy](docs/repository-policy.md) · [Support](https://github.com/mirrorpulse/adapter-local/issues) · [Private reports](https://github.com/mirrorpulse/MirrorPulse/security/advisories/new) · [License](LICENSE)
+
+## Deployment
+
 This is the official repository for the MirrorPulse Local Directory Adapter.
 
 Each deployment syncs one local folder. Enter its full source path in the Adapter configuration form. MirrorPulse saves the setting and supplies it to the Worker when the deployment starts.
 
-The Worker consumes the fixed, hash-verified `MirrorPulse.Adapter.Sdk` 1.0.0-preview.5
+The Worker consumes the fixed, hash-verified `MirrorPulse.Adapter.Sdk` 1.0.0
 release package. The Host supplies a `sourceDirectory` for each authorized root;
 disabled roots stay offline without probing their source paths. File IDs,
 pagination cursors, range reads, and uploads are scoped by the root key. A single
@@ -118,7 +134,7 @@ publication candidates must pass the product's official publisher trust anchor;
 dry runs use an explicitly disposable test key and do not publish a tag or release.
 The package is not rebuilt after signing or approval.
 
-`eng/adapter-sdk.lock.json` pins the SDK 1.0.0-preview.5 NuGet package from its
+`eng/adapter-sdk.lock.json` pins the SDK 1.0.0 NuGet package from its
 GitHub release. `eng/sdk-conformance.lock.json` pins the specification and native
 conformance assets from the same source and verifies their lengths and hashes.
 That SDK runner implements a memory-source profile; the Local profile is built
